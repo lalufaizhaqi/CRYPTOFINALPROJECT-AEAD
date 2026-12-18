@@ -1,0 +1,25 @@
+=== HASIL PENGUJIAN FUNGSIONAL & KEAMANAN ===
+
+[AES-GCM]
+  1. Dekripsi Normal   : PASS
+  2. Kunci Salah       : PASS (Ditolak - InvalidTag)
+  3. Tampering Data    : PASS (Terdeteksi - InvalidTag)
+  4. Tampering AAD     : PASS (Terdeteksi - InvalidTag)
+
+[ChaCha20-Poly1305]
+  1. Dekripsi Normal   : PASS
+  2. Kunci Salah       : PASS (Ditolak - InvalidTag)
+  3. Tampering Data    : PASS (Terdeteksi - InvalidTag)
+  4. Tampering AAD     : PASS (Terdeteksi - InvalidTag)
+
+[Ascon-AEAD128]
+  1. Dekripsi Normal   : PASS
+  2. Kunci Salah       : PASS (Ditolak - ValueError)
+  3. Tampering Data    : PASS (Terdeteksi - ValueError)
+  4. Tampering AAD     : PASS (Terdeteksi - ValueError)
+
+[RC4]
+  1. Dekripsi Normal   : PASS
+  2. Kunci Salah       : VULNERABLE (RC4 tetap dekripsi tanpa error)
+  3. Tampering Data    : VULNERABLE (RC4 gagal deteksi perubahan)
+  4. Tampering AAD     : N/A (RC4 tidak mendukung AAD)
