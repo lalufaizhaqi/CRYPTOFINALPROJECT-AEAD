@@ -1,18 +1,18 @@
 # Empirical Evaluation of Runtime Efficiency and Tamper Resistance in Modern AEAD Ciphers
 
-A reproducible Python benchmarking and security evaluation suite comparing three modern Authenticated Encryption with Associated Data (AEAD) schemes—**AES-256-GCM**, **ChaCha20-Poly1305**, and **Ascon-AEAD128**—against the unauthenticated legacy stream cipher **RC4** (`ARC4`)[cite: 7, 8]. The harness evaluates both adversarial tamper resistance (wrong key, single-bit ciphertext manipulation, and Associated Data alteration) and multi-size runtime performance (latency and throughput across 1 KB to 250 KB payloads)[cite: 7, 8].
+A reproducible Python benchmarking and security evaluation suite comparing three modern Authenticated Encryption with Associated Data (AEAD) schemes—**AES-256-GCM**, **ChaCha20-Poly1305**, and **Ascon-AEAD128**—against the unauthenticated legacy stream cipher **RC4** (`ARC4`). The harness evaluates both adversarial tamper resistance (wrong key, single-bit ciphertext manipulation, and Associated Data alteration) and multi-size runtime performance (latency and throughput across 1 KB to 250 KB payloads)
 
 - **Repository:** https://github.com/lalufaizhaqi/CRYPTOFINALPROJECT-AEAD
 - **Release tag:** `v1.0.0`
-- **Conference paper:** submitted separately via SPADA (`FinalProject_F1D02410117.pdf`)[cite: 1, 4, 8]
+- **Conference paper:** submitted separately via SPADA (`FinalProject_F1D02410117.pdf`)
 
 ## Academic Metadata
 
-- **Course:** Cryptography and Information Security (MKL1304132)[cite: 1]
-- **Assignment:** Individual Final Project (RTM5, Topic 7: Cryptographic Algorithm Performance Analysis)[cite: 1, 2]
-- **Student:** Lalu Ahmad Faiz Haqiqi (Student ID / NIM: F1D02410117)[cite: 7]
-- **Institution:** Department of Informatics Engineering, Faculty of Engineering, University of Mataram[cite: 7]
-- **Lecturers:** Heri Wijayanto, S.T., M.T., Ph.D. & Ahmad Zafrullah Mardiansyah, S.T., M.Eng.[cite: 1]
+- **Course:** Cryptography and Data Security
+- **Assignment:** Individual Final Project (RTM5, Topic 7: Cryptographic Algorithm Performance Analysis)
+- **Student:** Lalu Ahmad Faiz Haqiqi (Student ID / NIM: F1D02410117)
+- **Institution:** Department of Informatics Engineering, Faculty of Engineering, University of Mataram
+- **Lecturers:** Heri Wijayanto, S.T., M.T., Ph.D. & Ahmad Zafrullah Mardiansyah, S.T., M.Eng.
 
 ## Objectives
 
@@ -26,7 +26,7 @@ A reproducible Python benchmarking and security evaluation suite comparing three
 - Unified cryptographic wrapper (`src/algorithms.py`) supporting **AES-256-GCM**, **ChaCha20-Poly1305**, **Ascon-AEAD128**, and **RC4**.
 - CSPRNG-based key and nonce generation using `os.urandom`.
 - Automated security and negative testing (`src/security_tests.py`) logging pass/fail/vulnerable outcomes to `results/security_log.txt`.
-- Controlled performance benchmark (`src/benchmark.py`) with 5 warm-up iterations and 25 timed runs via `time.perf_counter()`[cite: 8].
+- Controlled performance benchmark (`src/benchmark.py`) with 5 warm-up iterations and 25 timed runs via `time.perf_counter()`.
 - Automated export of raw metrics (`results/benchmark_data.csv`) and dual-panel high-resolution plots (`results/benchmark_chart.png`).
 - Unit test suite (`tests/test_suite.py`) using Python's built-in `unittest` module.
 
@@ -45,18 +45,18 @@ A reproducible Python benchmarking and security evaluation suite comparing three
 
 The evaluation pipeline consists of four modular stages:
 
-1. **Input Generator:** Generates random plaintext payloads (`1 KB`, `10 KB`, `50 KB`, `250 KB`) and fresh CSPRNG keys/nonces via `os.urandom`[cite: 8].
+1. **Input Generator:** Generates random plaintext payloads (`1 KB`, `10 KB`, `50 KB`, `250 KB`) and fresh CSPRNG keys/nonces via `os.urandom`.
 2. **Cryptographic Engine (`src/algorithms.py`):** Exposes uniform `buat_kunci`, `buat_nonce`, `enkripsi`, and `dekripsi` interfaces for all four primitives.
 3. **Testing & Evaluation:**
-   - `src/security_tests.py` runs four adversarial scenarios (valid round-trip, 1-bit flipped key, 1-bit flipped ciphertext, and altered AAD `HEADER_V1` → `HEADER_V2`)[cite: 8].
-   - `src/benchmark.py` runs 5 warm-up cycles followed by 25 timed encrypt/decrypt iterations per payload size using `time.perf_counter()`[cite: 8].
-4. **Output Results:** Writes `results/security_log.txt`, `results/benchmark_data.csv`, and `results/benchmark_chart.png`[cite: 8].
+   - `src/security_tests.py` runs four adversarial scenarios (valid round-trip, 1-bit flipped key, 1-bit flipped ciphertext, and altered AAD `HEADER_V1` → `HEADER_V2`).
+   - `src/benchmark.py` runs 5 warm-up cycles followed by 25 timed encrypt/decrypt iterations per payload size using `time.perf_counter()`.
+4. **Output Results:** Writes `results/security_log.txt`, `results/benchmark_data.csv`, and `results/benchmark_chart.png`.
 
 See `docs/arsitektur.png` for the system architecture diagram.
 
 ## Prerequisites
 
-- **Python 3.10+** (verified on Python **3.14.4** on 64-bit Windows 11)[cite: 8].
+- **Python 3.10+** (verified on Python **3.14.4** on 64-bit Windows 11).
 - Core dependencies (listed in `docs/requirements.txt`):
   - `cryptography==50.0.1`
   - `ascon==0.0.9`
