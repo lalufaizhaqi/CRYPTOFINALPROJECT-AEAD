@@ -93,29 +93,31 @@ def jalankan_benchmark():
 
 
 def buat_grafik(df):
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.0, 2.8), dpi=600)
 
     for algo in df["Algoritma"].unique():
         subset = df[df["Algoritma"] == algo]
-        ax1.plot(subset["Ukuran_Data"], subset["Enc_Avg_ms"], marker="o", label=algo)
-        ax2.plot(subset["Ukuran_Data"], subset["Enc_Throughput_MBs"], marker="s", label=algo)
+        ax1.plot(subset["Ukuran_Data"], subset["Enc_Avg_ms"], marker="o", markersize=4, linewidth=1.3, label=algo)
+        ax2.plot(subset["Ukuran_Data"], subset["Enc_Throughput_MBs"], marker="s", markersize=4, linewidth=1.3, label=algo)
 
-    ax1.set_title("Rata-rata Waktu Enkripsi (Lebih Rendah = Lebih Cepat)")
-    ax1.set_xlabel("Ukuran Payload")
-    ax1.set_ylabel("Waktu Eksekusi (ms)")
-    ax1.set_yscale("log")  # Skala logaritmik agar perbedaan 1KB dan 1MB terlihat jelas
+    ax1.set_title("(a) Mean Encryption Latency (ms)", fontsize=8.5, fontweight="bold")
+    ax1.set_xlabel("Payload Size", fontsize=7.5)
+    ax1.set_ylabel("Execution Time (ms, log)", fontsize=7.5)
+    ax1.set_yscale("log")
+    ax1.tick_params(labelsize=7)
     ax1.grid(True, linestyle="--", alpha=0.6)
-    ax1.legend()
+    ax1.legend(fontsize=6.5)
 
-    ax2.set_title("Throughput Enkripsi (Lebih Tinggi = Lebih Cepat)")
-    ax2.set_xlabel("Ukuran Payload")
-    ax2.set_ylabel("Throughput (MB/s)")
+    ax2.set_title("(b) Encryption Throughput (MB/s)", fontsize=8.5, fontweight="bold")
+    ax2.set_xlabel("Payload Size", fontsize=7.5)
+    ax2.set_ylabel("Throughput (MB/s)", fontsize=7.5)
+    ax2.tick_params(labelsize=7)
     ax2.grid(True, linestyle="--", alpha=0.6)
-    ax2.legend()
+    ax2.legend(fontsize=6.5)
 
-    plt.tight_layout()
-    plt.savefig("results/benchmark_chart.png", dpi=300)
-    print("Grafik perbandingan tersimpan di: results/benchmark_chart.png")
+    plt.tight_layout(pad=0.3)
+    plt.savefig("results/benchmark_chart.png", dpi=600)
+    print("Grafik resolusi tinggi tersimpan di: results/benchmark_chart.png")
 
 
 if __name__ == "__main__":
